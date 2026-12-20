@@ -1,7 +1,6 @@
 from iodata import load_one
 import os
 import numpy as np
-import sys
 from utils.connectivity import parse_gaussian_connectivities
 print(os.getcwd())
 bonds, angles = parse_gaussian_connectivities("bonding/lig.log")

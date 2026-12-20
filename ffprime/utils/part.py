@@ -5,7 +5,6 @@ from denspart.mbis import MBISProModel
 from denspart.properties import compute_radial_moments, compute_multipole_moments
 from denspart.vh import optimize_reduce_pro_model
 from types import SimpleNamespace
-from iodata import load_one
 
 import scipy.constants as spc
 from scipy.integrate import quad
