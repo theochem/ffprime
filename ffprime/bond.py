@@ -1,6 +1,5 @@
 from ffprime.utils.connectivity import parse_gaussian_connectivities
 from iodata import load_one
-import os       
 import numpy as np
 __all__ = ["Bonded", "main_b_deriv"]
 class Bonded:
