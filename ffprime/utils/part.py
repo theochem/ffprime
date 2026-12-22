@@ -19,6 +19,10 @@ meter: float = 1 / spc.value('Bohr radius')
 nanometer: float = 1e-9 * meter
 kjmol: float = 1e3 / spc.value('Avogadro constant') / spc.value('Hartree energy')
 
+# Spin multiplicity of the neutral ground-state atom, used to load the
+# free reference atom from AtomDB.
+ELEM2MULT = {1: 2, 6: 3, 7: 4, 8: 3, 15: 4, 16: 3}
+
 class Partitioning:
     def __init__(self, scheme, mol, moldens, grid, proatomdb, unique_atnums, pro_level, molecule_iodata=None):
         self.scheme = scheme
@@ -42,9 +46,8 @@ class Partitioning:
 
         #if proatomdb is not None:
         ref_vol = {}
-        elem2mult = {1:2, 6:3, 7:4, 8:3, 16:6, 15:4}
         for i in self.unique_atnums:
-            proat_db = load(elem=i, charge=0, mult=elem2mult[i], dataset="gaussian")
+            proat_db = load(elem=i, charge=0, mult=ELEM2MULT[i], dataset="gaussian")
             dens_spline = proat_db.dens_func(spin="t", log=True)
             r_max = 1000.0  # or just 6.0
             integrand = lambda r: 4 * np.pi * (r**5) * dens_spline(np.array([r]))[0]
