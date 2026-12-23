@@ -565,7 +565,7 @@ def compute_d1_grimme_dispersion_interaction(
     # make arrays of reference R0 for atoms in each fragment
     r0a = np.array([ref_r0[n] for n in atnum_a])
     r0b = np.array([ref_r0[n] for n in atnum_b])
-    r_mean = (r0a.reshape(-1, 1) + r0b.reshape(1, -1)).flatten()
+    r_mean = (r0a.reshape(-1, 1) + r0b.reshape(1, -1)).flatten() * angstrom  # to bohr
     # add Grimme correction with fermi damping function (D1)
     d_ener *= s6[method] / (1.0 + np.exp(-23 * ((r12 / r_mean) - 1.0)))
     # unit depend on C6 coefficients
@@ -675,7 +675,7 @@ def compute_d2_grimme_dispersion_interaction(
     # make arrays of reference R0 for atoms in each fragment
     r0a = np.array([ref_r0[n] for n in atnum_a])
     r0b = np.array([ref_r0[n] for n in atnum_b])
-    r_mean = (r0a.reshape(-1, 1) + r0b.reshape(1, -1)).flatten()
+    r_mean = (r0a.reshape(-1, 1) + r0b.reshape(1, -1)).flatten() * angstrom  # to bohr
     # add Grimme correction with fermi damping function (D2)
     d_ener *= s6[method] / (1.0 + np.exp(-20 * ((r12 / r_mean) - 1.0)))
     # unit depend on C6 coefficients
