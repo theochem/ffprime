@@ -130,7 +130,7 @@ def compute_electrostatic_energy_with_cp(
         if num not in alpha.keys():
             raise ValueError(f"alpha parameter {num} not found, available options: {alpha.keys()}")
     
-    damp_ba = (1 - np.exp(-1*alpha_b[:, np.newaxis]*dist_ba)).flatten()# damping function to electron B
+    damp_ba = (1 - np.exp(-1*alpha_b[:, np.newaxis]*dist_ba/angstrom)).flatten()# damping function to electron B
     c_ebna = (q_na_eb/(dist_ba).flatten())*damp_ba
     
     #Nuclei B electron A interaction
@@ -143,7 +143,7 @@ def compute_electrostatic_energy_with_cp(
         if num not in alpha.keys():
             raise ValueError(f"alpha parameter {num} not found, available options: {alpha.keys()}")
     
-    damp_ab = (1 - np.exp(-1*alpha_a[:, np.newaxis]*dist_ab)).flatten()# damping function to electron A
+    damp_ab = (1 - np.exp(-1*alpha_a[:, np.newaxis]*dist_ab/angstrom)).flatten()# damping function to electron A
     c_eanb = (q_nb_ea/(dist_ab).flatten())*damp_ab
 
     # check atomic charges and CP parameters lenghts 
@@ -159,8 +159,8 @@ def compute_electrostatic_energy_with_cp(
     q_ea_eb = np.multiply(
             np.array(rho_a).reshape(-1, 1), np.array(rho_b).reshape(1, -1)
         ).flatten()
-    damp_ov_model2 = (1 - np.exp(-1*beta*alpha_a[:, np.newaxis]*dist_ab)).flatten()*(1 - np.exp(-1*beta*alpha_b[:, np.newaxis]*dist_ba)).flatten()
-    c_ee = (q_ea_eb / (dist_ab*angstrom).flatten())*damp_ov_model2
+    damp_ov_model2 = ((1 - np.exp(-1*beta*alpha_a[:, np.newaxis]*dist_ab/angstrom))*(1 - np.exp(-1*beta*alpha_b[np.newaxis, :]*dist_ab/angstrom))).flatten()
+    c_ee = (q_ea_eb / dist_ab.flatten())*damp_ov_model2
     # distance unit in bohr
     c_ener = sum(c_nn)+sum(c_ebna)+sum(c_eanb)+sum(c_ee)
     # unit depend on C6 coefficients
