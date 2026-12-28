@@ -89,6 +89,6 @@ def parse_orca_connectivities(log_file):
 
 # Example usage:
 # bonds, angles= parse_gaussian_connectivities("examples/lig.log")
-bonds, angles= parse_orca_connectivities("examples/water_orca.out")
-print("Bonds:", bonds)
-print("Angles:", angles)
+# bonds, angles= parse_orca_connectivities("examples/water_orca.out")
+# print("Bonds:", bonds)
+# print("Angles:", angles)
